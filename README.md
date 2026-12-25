@@ -21,7 +21,7 @@ It was made for one scholar's library of about 1,800 PDFs, and written by Claude
 
 ## Setting it up
 
-1. [Download the ZIP](https://github.com/hannahmarie71/pdf-library-ipad/archive/refs/heads/main.zip), open it, and open a terminal in the folder.
+1. [Download the ZIP](https://github.com/hannahmarie71/pdf-library-ipad/archive/main.zip), open it, and open a terminal in the folder.
 2. Make the settings file with `cp .env.example .env`. Open it with `open -e .env` on a Mac or `nano .env` on Linux, and write in it where your PDFs are.
 3. Make a password of at least 10 characters: `nano password.txt`, type it, and save. It has to be plain text.
 4. Run `bash tools/start.sh`. The first time takes a few minutes.
