@@ -1,0 +1,48 @@
+# PDF Library in Docker. Settings are in .env, the password is in password.txt.
+name: pdf-library
+
+services:
+  library:
+    build: .
+    image: pdf-library:local
+    container_name: pdf-library
+    restart: unless-stopped
+    init: true
+    user: "${RUN_AS:-1000:1000}"
+    stop_grace_period: 30s
+    ports:
+      - "${LISTEN:-127.0.0.1}:${PORT:-8900}:8900"      # 127.0.0.1: only this computer itself; Tailscale brings it to your other devices
+    environment:
+      TZ: ${TZ:-UTC}
+      CATALOG: ${CATALOG:-}
+      CATALOG_NAME: ${CATALOG_NAME:-}
+    volumes:
+      - type: bind
+        source: ${LIBRARY:?set LIBRARY in .env}
+        target: /library
+        read_only: true                                 # the PDFs can't be changed from in here
+        bind: { create_host_path: false }
+      - data:/data
+      - type: bind
+        source: ./backups
+        target: /backups
+        bind: { create_host_path: false }
+    secrets:
+      - password
+    # nothing more than it needs
+    read_only: true
+    tmpfs:
+      - /tmp:size=1g,mode=1777
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 512
+    mem_limit: 6g
+
+volumes:
+  data:
+    name: pdf-library-data
+    external: true                                      # so that no Docker Compose command can delete it
+
+secrets:
+  password:
+    file: ./password.txt

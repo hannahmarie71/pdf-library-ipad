@@ -1,0 +1,12 @@
+.env
+password.txt
+backups/
+moving/
+__pycache__/
+.DS_Store
+*.db
+*.pdf
+
+# made from a copyrighted dictionary: never share these
+app/words/ugaritic.tsv
+app/words/often.tsv

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="darkreader-lock">
+  <meta name="robots" content="noindex">
+  <meta name="apple-mobile-web-app-title" content="Library">
+  <title>PDF Library</title>
+  <link rel="apple-touch-icon" href="/static/icon-180.png">
+  <link rel="icon" href="/static/icon-180.png">
+  <link rel="manifest" href="/static/app.webmanifest">
+  <style>
+    :root { --bg: #fbfbf9; --ink: #111110; --muted: #72726d; color-scheme: light dark; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #0c0c0c; --ink: #eeeeea; --muted: #8b8b86; } }
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
+    form { width: min(320px, calc(100vw - 48px)); padding-bottom: 12vh; text-align: center; }
+    h1 { font: 450 46px/1.05 "New York", ui-serif, Georgia, serif; letter-spacing: -.035em; margin: 0 0 34px; }
+    input[type=password] { box-sizing: border-box; width: 100%; border: 0; border-bottom: 1px solid var(--ink); border-radius: 0; background: transparent; color: inherit; font: inherit; font-size: 17px; padding: 10px 2px; outline: 0; }
+    input[type=password]:focus { box-shadow: 0 1px 0 0 var(--ink); }
+    button { margin-top: 22px; width: 100%; min-height: 46px; border: 0; border-radius: 4px; background: var(--ink); color: var(--bg); font: inherit; font-weight: 550; cursor: pointer; }
+    button:disabled { opacity: .5; }
+    p { min-height: 1.5em; margin: 14px 0 0; color: var(--muted); font-size: 14px; }
+    .user { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+  </style>
+</head>
+<body>
+<form id="in" method="post" action="/api/signin">
+  <h1>Library</h1>
+  <input class="user" type="text" name="username" value="library" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
+  <input id="word" type="password" name="password" placeholder="Password" aria-label="Password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" autofocus required>
+  <button>Open</button>
+  <p id="said" role="status"></p>
+</form>
+<script src="/static/login.js"></script>
+</body>
+</html>
